@@ -1,0 +1,22 @@
+.toast {
+  position: fixed;
+  bottom: 32px; left: 50%;
+  transform: translate(-50%, 20px);
+  background: var(--black-raised);
+  border: 1px solid var(--green);
+  color: var(--green);
+  font-family: var(--font-ui);
+  font-size: 13px; font-weight: 700;
+  padding: 12px 22px;
+  border-radius: 100px;
+  z-index: 9998;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s var(--ease-spring);
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
