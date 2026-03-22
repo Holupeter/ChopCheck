@@ -3,6 +3,7 @@ import Navbar from './components/Navbar'
 import NutritionModal from './components/NutritionModal'
 import Toast, { useToast } from './components/Toast'
 import HomePage from './pages/HomePage'
+import ScanPage from './pages/ScanPage'
 import LogPage from './pages/LogPage'
 import { useMealLog } from './hooks/useMealLog'
 
@@ -20,6 +21,12 @@ export default function App() {
     showToast(`${dish.emoji}  ${dish.name} logged`)
   }
 
+  const handleScanLog = (dish) => {
+    addMeal(dish)
+    showToast(`📸  ${dish.name} scanned and logged`)
+    setPage('log')
+  }
+
   return (
     <>
       <Navbar activePage={page} onNavigate={setPage} />
@@ -29,18 +36,7 @@ export default function App() {
       )}
 
       {page === 'scan' && (
-        <div style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          minHeight: '100vh', paddingTop: '80px',
-          fontFamily: 'var(--font-ui)', color: 'var(--parchment-faint)',
-          flexDirection: 'column', gap: '12px', textAlign: 'center', padding: '100px 24px',
-        }}>
-          <span style={{ fontSize: '48px' }}>📸</span>
-          <div style={{ fontSize: '20px', fontWeight: '700', color: 'var(--white)' }}>AI Scan coming next</div>
-          <div style={{ fontSize: '14px', color: 'var(--parchment-faint)', maxWidth: '320px', lineHeight: '1.7' }}>
-            Snap a photo of your Nigerian dish and our AI will identify it and return full nutrition data.
-          </div>
-        </div>
+        <ScanPage onLog={handleScanLog} />
       )}
 
       {page === 'log' && (
