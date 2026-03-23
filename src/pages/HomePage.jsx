@@ -162,7 +162,7 @@ export default function HomePage({ onSelectDish }) {
       <section className={styles.featSection}>
         <div className={styles.secLabel}>What it does</div>
         <h2 className={styles.secTitle}>
-          Five things.<br /><em>One app.</em>
+          Four things.<br /><em>One app.</em>
         </h2>
         <div className={styles.featGrid}>
           {[
