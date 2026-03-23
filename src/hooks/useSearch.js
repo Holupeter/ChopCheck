@@ -21,17 +21,20 @@ export function useSearch() {
         .order('name')
         .limit(7)
 
-      if (error) throw error
-
-      // ── Senior Normalization Layer ────────────────────────
-      // Ensures the frontend consistently sees 'carbs', 'protein' etc.
-      // regardless of the Supabase column naming convention.
+      // ── Senior Normalization Layer (Extended) ────────────────────────
+      // Maps all database-specific fields to the format the UI expects.
       const normalized = (data || []).map(dish => ({
         ...dish,
-        carbs:   dish.carbs   ?? dish.carbohydrates_g ?? 0,
-        protein: dish.protein ?? dish.protein_g       ?? 0,
-        fat:     dish.fat     ?? dish.fat_g           ?? 0,
-        fiber:   dish.fiber   ?? dish.fiber_g         ?? 0,
+        // Map naming mismatches
+        serving:  dish.serving       ?? dish.serving_size   ?? '1 serving',
+        gi:       dish.gi            ?? dish.gi_level       ?? 'medium',
+        gi_score: dish.gi_score      ?? dish.glycaemic_index?? 0,
+        
+        // Normalize macros
+        carbs:    dish.carbs         ?? dish.carbohydrates_g ?? 0,
+        protein:  dish.protein       ?? dish.protein_g       ?? 0,
+        fat:      dish.fat           ?? dish.fat_g           ?? 0,
+        fiber:    dish.fiber         ?? dish.fiber_g         ?? 0,
       }))
 
       setResults(normalized)
