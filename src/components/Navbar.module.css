@@ -2,15 +2,14 @@
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 100;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   padding: 16px 48px;
   background: rgba(8,12,9,0.85);
   backdrop-filter: blur(24px);
   border-bottom: 1px solid var(--border);
   animation: fadeIn 0.5s ease both;
-  gap: 12px;
 }
 
 .logo {
@@ -43,7 +42,8 @@
 .navLink.active { color: var(--green); background: var(--green-glow2); }
 
 .right {
-  display: flex; align-items: center; gap: 14px; flex-shrink: 0;
+  display: flex; align-items: center; gap: 14px;
+  justify-content: flex-end;
 }
 
 /* ── User greeting ── */
@@ -125,7 +125,13 @@
 }
 
 @media (max-width: 768px) {
-  .nav { padding: 14px 20px; flex-wrap: wrap; gap: 8px; }
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 18px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
   .center {
     order: 3; width: 100%;
     justify-content: center;
@@ -134,7 +140,10 @@
   }
   .navLink { flex: 1; text-align: center; font-size: 12px; padding: 6px 10px; }
   .right { gap: 10px; }
-  .toggleLabel { display: none; }
+  
+  /* On mobile, we keep the icon and a very short label for context */
+  .toggleLabel { display: inline; font-size: 11px; }
+  .toggleTrack { display: none; } /* Hide track on mobile to save space */
   .status span { display: none; }
-  .diabeticToggle { padding: 7px 10px; }
+  .diabeticToggle { padding: 6px 12px; }
 }
