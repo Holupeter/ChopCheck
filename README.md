@@ -1,12 +1,12 @@
 # 🥗 ChopCheck
 
-**AI-Powered Nutrition Companion for West African Cuisine.**
+**AI-Powered Nutrition Companion for Nigerian Cuisine.**
 
 [![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
 
-ChopCheck is a modern, high-performance meal-tracking application designed specifically for the diverse culinary landscape of West Africa. Leveraging multiple layers of Artificial Intelligence, it bridges the gap between traditional cultural dishes and scientific calorie/macro tracking.
+ChopCheck is a modern, high-performance meal-tracking application designed specifically for the diverse culinary landscape of Nigeria. Leveraging multiple layers of Artificial Intelligence, it bridges the gap between traditional cultural dishes and scientific calorie/macro tracking.
 
 ---
 
@@ -72,7 +72,7 @@ supabase secrets set NINJA_API_KEY=your_key
 ### Installation
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/chopcheck.git
+git clone https://github.com/Holupeter/ChopCheck.git
 
 # Install dependencies
 npm install
