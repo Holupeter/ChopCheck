@@ -14,6 +14,11 @@
   font-weight: 700; color: var(--white); line-height: 1.05; letter-spacing: -1px;
 }
 .headerTitle em { font-style: italic; color: var(--green); }
+.headerSub {
+  font-size: 14px; color: var(--parchment-faint);
+  font-family: var(--font-body); line-height: 1.7;
+  margin-top: 10px; max-width: 420px;
+}
 
 /* Cal Summary */
 .calSummary {
@@ -31,14 +36,8 @@
 .ring { width: 100px; height: 100px; flex-shrink: 0; }
 
 /* Macro bars */
-.macroBars {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 12px; margin-bottom: 40px;
-}
-.macroBar {
-  background: var(--black-card); border: 1px solid var(--border);
-  border-radius: 14px; padding: 16px;
-}
+.macroBars { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 40px; }
+.macroBar { background: var(--black-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
 .macroBarTop { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
 .macroBarLabel { font-family: var(--font-ui); font-size: 12px; font-weight: 700; color: var(--parchment-dim); }
 .macroBarVal { font-family: var(--font-ui); font-size: 18px; font-weight: 700; color: var(--white); }

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Navbar from './components/Navbar'
 import NutritionModal from './components/NutritionModal'
 import Toast, { useToast } from './components/Toast'
+import WelcomeModal from './components/WelcomeModal'
 import HomePage from './pages/HomePage'
 import ScanPage from './pages/ScanPage'
 import LogPage from './pages/LogPage'
@@ -10,6 +11,9 @@ import { useMealLog } from './hooks/useMealLog'
 export default function App() {
   const [page, setPage] = useState('home')
   const [selectedDish, setSelectedDish] = useState(null)
+  const [userName, setUserName] = useState(
+    () => localStorage.getItem('chopcheck_user') || ''
+  )
   const { todayLog, totals, addMeal, removeMeal } = useMealLog()
   const { message, visible, showToast } = useToast()
 
@@ -27,12 +31,21 @@ export default function App() {
     setPage('log')
   }
 
+  const handleWelcomeComplete = (name) => {
+    setUserName(name)
+  }
+
+  // Show welcome modal on first visit
+  if (!userName) {
+    return <WelcomeModal onComplete={handleWelcomeComplete} />
+  }
+
   return (
     <>
-      <Navbar activePage={page} onNavigate={setPage} />
+      <Navbar activePage={page} onNavigate={setPage} userName={userName} />
 
       {page === 'home' && (
-        <HomePage onSelectDish={handleSelectDish} />
+        <HomePage onSelectDish={handleSelectDish} userName={userName} />
       )}
 
       {page === 'scan' && (
@@ -44,6 +57,7 @@ export default function App() {
           todayLog={todayLog}
           totals={totals}
           onRemove={removeMeal}
+          userName={userName}
         />
       )}
 

@@ -87,7 +87,6 @@ const NUTRITION_MAP: Record<string, any> = {
   "tigernut milk":        { calories:160, carbohydrates_g:22, protein_g:3,  fat_g:7,  fiber_g:3, gi_level:"low",    gi_score:35, health_note:"Rich in resistant starch — good for gut health.",              serving_size:"1 cup (300ml)",   common_ingredients:["tigernut","water","dates"] },
   "kunu aya":             { calories:160, carbohydrates_g:22, protein_g:3,  fat_g:7,  fiber_g:3, gi_level:"low",    gi_score:35, health_note:"Tigernut milk — rich in resistant starch.",                     serving_size:"1 cup (300ml)",   common_ingredients:["tigernut","water","dates"] },
   "palm wine":            { calories:90,  carbohydrates_g:18, protein_g:1,  fat_g:0,  fiber_g:0, gi_level:"medium", gi_score:60, health_note:"Contains natural sugars and some B vitamins. Alcoholic.",      serving_size:"1 cup (300ml)",   common_ingredients:["palm sap"] },
-  // ── West African dishes ──
   "jollof":               { calories:450, carbohydrates_g:72, protein_g:9,  fat_g:11, fiber_g:3, gi_level:"medium", gi_score:65, health_note:"High in carbs — watch portion size if managing blood sugar.",   serving_size:"1 plate (350g)",  common_ingredients:["rice","tomatoes","onion","palm oil"] },
   "thieboudienne":        { calories:520, carbohydrates_g:68, protein_g:22, fat_g:18, fiber_g:4, gi_level:"medium", gi_score:62, health_note:"Senegalese rice and fish — nutritious one-pot meal.",           serving_size:"1 plate (400g)",  common_ingredients:["rice","fish","tomatoes","vegetables","spices"] },
   "thiebou dieune":       { calories:520, carbohydrates_g:68, protein_g:22, fat_g:18, fiber_g:4, gi_level:"medium", gi_score:62, health_note:"Senegalese rice and fish — nutritious one-pot meal.",           serving_size:"1 plate (400g)",  common_ingredients:["rice","fish","tomatoes","vegetables","spices"] },
@@ -95,20 +94,38 @@ const NUTRITION_MAP: Record<string, any> = {
   "waakye":               { calories:380, carbohydrates_g:62, protein_g:14, fat_g:8,  fiber_g:8, gi_level:"medium", gi_score:55, health_note:"Ghanaian rice and beans — high fiber, good protein.",          serving_size:"1 plate (350g)",  common_ingredients:["rice","black-eyed beans","sorghum leaves"] },
   "banku":                { calories:300, carbohydrates_g:68, protein_g:4,  fat_g:2,  fiber_g:3, gi_level:"high",   gi_score:72, health_note:"Fermented corn dough — high GI. Eat with soup or stew.",       serving_size:"1 wrap (280g)",   common_ingredients:["corn flour","cassava","water"] },
   "kenkey":               { calories:290, carbohydrates_g:65, protein_g:4,  fat_g:2,  fiber_g:3, gi_level:"high",   gi_score:70, health_note:"Fermented corn — high GI. Typically paired with fish.",        serving_size:"1 wrap (250g)",   common_ingredients:["corn","water","salt"] },
-  "fufu ghana":           { calories:280, carbohydrates_g:65, protein_g:2,  fat_g:1,  fiber_g:3, gi_level:"high",   gi_score:75, health_note:"Cassava and plantain fufu — high GI.",                         serving_size:"1 wrap (250g)",   common_ingredients:["cassava","plantain","water"] },
   "groundnut stew":       { calories:420, carbohydrates_g:18, protein_g:24, fat_g:30, fiber_g:5, gi_level:"low",    gi_score:38, health_note:"High protein and healthy fats. Common across West Africa.",     serving_size:"1 bowl (280g)",   common_ingredients:["groundnut paste","tomatoes","chicken","spices"] },
   "egusi":                { calories:380, carbohydrates_g:12, protein_g:18, fat_g:30, fiber_g:4, gi_level:"low",    gi_score:35, health_note:"High protein and healthy fats from melon seeds.",               serving_size:"1 bowl (250g)",   common_ingredients:["egusi seeds","palm oil","leafy greens","meat"] },
   "okra":                 { calories:210, carbohydrates_g:14, protein_g:16, fat_g:12, fiber_g:6, gi_level:"low",    gi_score:30, health_note:"High fiber — great for digestion and blood sugar control.",     serving_size:"1 bowl (250g)",   common_ingredients:["okra","palm oil","fish","crayfish"] },
   "palm nut soup":        { calories:420, carbohydrates_g:10, protein_g:20, fat_g:35, fiber_g:3, gi_level:"low",    gi_score:38, health_note:"Rich in palm fruit nutrients. Common in Ghana and Nigeria.",    serving_size:"1 bowl (250g)",   common_ingredients:["palm fruit","fish","spices","crayfish"] },
   "light soup":           { calories:160, carbohydrates_g:8,  protein_g:18, fat_g:6,  fiber_g:2, gi_level:"low",    gi_score:22, health_note:"Low calorie Ghanaian soup. High protein.",                     serving_size:"1 bowl (300g)",   common_ingredients:["tomatoes","pepper","onion","meat","spices"] },
-  "kontomire stew":       { calories:220, carbohydrates_g:12, protein_g:14, fat_g:14, fiber_g:5, gi_level:"low",    gi_score:28, health_note:"Cocoyam leaves — rich in iron and vitamins.",                  serving_size:"1 bowl (200g)",   common_ingredients:["cocoyam leaves","palm oil","fish","onion"] },
   "mafe":                 { calories:430, carbohydrates_g:16, protein_g:26, fat_g:32, fiber_g:4, gi_level:"low",    gi_score:38, health_note:"West African peanut stew — high protein and healthy fats.",    serving_size:"1 bowl (280g)",   common_ingredients:["peanut paste","tomatoes","meat","vegetables","spices"] },
   "ndole":                { calories:310, carbohydrates_g:10, protein_g:22, fat_g:20, fiber_g:6, gi_level:"low",    gi_score:28, health_note:"Cameroonian bitter leaf stew — high in protein.",               serving_size:"1 bowl (250g)",   common_ingredients:["ndole leaves","groundnuts","shrimp","meat"] },
-  "jerk chicken":         { calories:280, carbohydrates_g:6,  protein_g:38, fat_g:12, fiber_g:1, gi_level:"low",    gi_score:18, health_note:"High protein, spicy. Good for fitness goals.",                 serving_size:"1 serving (200g)",common_ingredients:["chicken","jerk spice","scotch bonnet","allspice"] },
   "rice and beans":       { calories:380, carbohydrates_g:64, protein_g:14, fat_g:6,  fiber_g:8, gi_level:"medium", gi_score:52, health_note:"Complete protein combo — rice and beans together.",             serving_size:"1 plate (350g)",  common_ingredients:["rice","beans","palm oil","seasoning"] },
-  "couscous":             { calories:360, carbohydrates_g:72, protein_g:12, fat_g:2,  fiber_g:4, gi_level:"medium", gi_score:60, health_note:"North African staple — moderate GI, good protein.",            serving_size:"1 plate (300g)",  common_ingredients:["semolina","water","salt","vegetables"] },
-  "injera":               { calories:280, carbohydrates_g:58, protein_g:8,  fat_g:2,  fiber_g:4, gi_level:"medium", gi_score:55, health_note:"Ethiopian fermented flatbread — moderate GI.",                  serving_size:"2 pieces (200g)", common_ingredients:["teff flour","water","salt"] },
   "ugali":                { calories:290, carbohydrates_g:68, protein_g:4,  fat_g:1,  fiber_g:2, gi_level:"high",   gi_score:72, health_note:"East African cornmeal — high GI. Eat with protein.",           serving_size:"1 serving (250g)",common_ingredients:["cornmeal","water","salt"] },
+  "injera":               { calories:280, carbohydrates_g:58, protein_g:8,  fat_g:2,  fiber_g:4, gi_level:"medium", gi_score:55, health_note:"Ethiopian fermented flatbread — moderate GI.",                  serving_size:"2 pieces (200g)", common_ingredients:["teff flour","water","salt"] },
+  // Igbo (Ibo) Specialties
+  "ukwa":                 { calories:380, carbohydrates_g:48, protein_g:18, fat_g:14, fiber_g:12,gi_level:"low",    gi_score:35, health_note:"African Breadfruit — incredible fiber and protein content. Highly recommended for diabetics.", serving_size:"1 bowl (300g)",   common_ingredients:["breadfruit","dry fish","crayfish","potash"] },
+  "okpa":                 { calories:420, carbohydrates_g:56, protein_g:22, fat_g:16, fiber_g:10,gi_level:"low",    gi_score:40, health_note:"Bambara Nut — very high in plant protein and very filling. Low GI energy source.",            serving_size:"1 wrap (250g)",   common_ingredients:["bambara nut flour","palm oil","pepper"] },
+  "ofe akwu":             { calories:440, carbohydrates_g:12, protein_g:20, fat_g:38, fiber_g:3, gi_level:"low",    gi_score:38, health_note:"Igbo-style Banga. Rich in palm fruit oils. High in saturated fat — enjoy in moderation.",       serving_size:"1 bowl (250g)",   common_ingredients:["palm fruit","scent leaf","fish","meat","crayfish"] },
+  "ofe nsala":            { calories:220, carbohydrates_g:6,  protein_g:22, fat_g:12, fiber_g:2, gi_level:"low",    gi_score:25, health_note:"White soup — very light, no palm oil. Excellent for weight management goals.",                  serving_size:"1 bowl (250g)",   common_ingredients:["fish","yam (thinner)","utazi","crayfish"] },
+  "nsala":                { calories:220, carbohydrates_g:6,  protein_g:22, fat_g:12, fiber_g:2, gi_level:"low",    gi_score:25, health_note:"White soup — very light, no palm oil. Excellent for weight management goals.",                  serving_size:"1 bowl (250g)",   common_ingredients:["fish","yam (thinner)","utazi","crayfish"] },
+  "ofe owerri":           { calories:310, carbohydrates_g:10, protein_g:24, fat_g:22, fiber_g:6, gi_level:"low",    gi_score:30, health_note:"Rich vegetable soup. High in vitamins A, C, and iron.",                                        serving_size:"1 bowl (250g)",   common_ingredients:["ugu leaves","okazi leaves","fish","stockfish"] },
+  "ofe achara":           { calories:280, carbohydrates_g:14, protein_g:18, fat_g:18, fiber_g:5, gi_level:"low",    gi_score:35, health_note:"Specialty from Aba/Abia area. Achara grass provides excellent fiber.",                          serving_size:"1 bowl (250g)",   common_ingredients:["achara","mbe (water yam balls)","palm oil","egusi"] },
+  "ji abana":             { calories:240, carbohydrates_g:52, protein_g:4,  fat_g:1,  fiber_g:6, gi_level:"low",    gi_score:45, health_note:"Water yam — lower GI than white yam. Excellent carbohydrate source for diabetics.",            serving_size:"2 slices (200g)", common_ingredients:["water yam"] },
+  "ofe ugba":             { calories:340, carbohydrates_g:8,  protein_g:22, fat_g:26, fiber_g:7, gi_level:"low",    gi_score:28, health_note:"Rich in fermented oil bean seeds. High protein and healthy fats. Good for gut health.",         serving_size:"1 bowl (200g)",   common_ingredients:["ugba","palm oil","stockfish","meats"] },
+  // South-South (Efik/Ibibio)
+  "edikaikong":           { calories:320, carbohydrates_g:12, protein_g:24, fat_g:22, fiber_g:8, gi_level:"low",    gi_score:30, health_note:"Nutritional powerhouse. High in iron, protein, and vitamins from diverse vegetables.",          serving_size:"1 bowl (280g)",   common_ingredients:["pumpkin leaves (ugu)","waterleaf","palm oil","assorted meat","periwinkle"] },
+  "fishermans soup":      { calories:240, carbohydrates_g:6,  protein_g:28, fat_g:14, fiber_g:2, gi_level:"low",    gi_score:25, health_note:"Protein-rich and highly satisfying. Low in complex carbohydrates.",                             serving_size:"1 bowl (300g)",   common_ingredients:["fresh fish","shrimp","crab","palm oil","basil leaves"] },
+  // Northern (Hausa) Specialties
+  "masa":                 { calories:180, carbohydrates_g:36, protein_g:3,  fat_g:4,  fiber_g:2, gi_level:"medium", gi_score:62, health_note:"Fermented rice cakes. Moderate GI — better than white bread.",                        serving_size:"3 cakes (120g)",  common_ingredients:["rice","yeast","sugar","oil"] },
+  "waina":                { calories:180, carbohydrates_g:36, protein_g:3,  fat_g:4,  fiber_g:2, gi_level:"medium", gi_score:62, health_note:"Rice cakes. Moderate GI — pair with soup for a balanced meal.",                          serving_size:"3 cakes (120g)",  common_ingredients:["rice","yeast","oil"] },
+  "miyan taushe":         { calories:280, carbohydrates_g:16, protein_g:12, fat_g:20, fiber_g:4, gi_level:"low",    gi_score:35, health_note:"Pumpkin soup — rich in Vitamin A and healthy fats from groundnuts.",                            serving_size:"1 bowl (250g)",   common_ingredients:["pumpkin","groundnuts","various meats","spinach"] },
+  "dan wake":             { calories:320, carbohydrates_g:58, protein_g:14, fat_g:6,  fiber_g:8, gi_level:"low",    gi_score:45, health_note:"Bean flour dumplings. Good source of plant protein and fiber.",                                 serving_size:"1 bowl (250g)",   common_ingredients:["bean flour","potash","oil/pepper garnish"] },
+  "fura da nono":         { calories:380, carbohydrates_g:42, protein_g:14, fat_g:18, fiber_g:4, gi_level:"medium", gi_score:58, health_note:"Millet and milk drink. Millet is high in fiber; nono provides probiotics.",                   serving_size:"1 bowl (400ml)",  common_ingredients:["millet","cow milk (nono)","sugar/dates"] },
+  "kilishi":              { calories:450, carbohydrates_g:8,  protein_g:52, fat_g:24, fiber_g:1, gi_level:"low",    gi_score:25, health_note:"Extremely high protein beef snack. Very calorie-dense, watch portions.",                        serving_size:"100g",            common_ingredients:["beef strips","groundnut paste","peppers","spices"] },
+  "shinkafa":             { calories:360, carbohydrates_g:78, protein_g:7,  fat_g:2,  fiber_g:1, gi_level:"high",   gi_score:72, health_note:"Standard white rice — pair with Miyan Taushe or other soups to balance GI impact.",             serving_size:"1 plate (300g)",  common_ingredients:["rice","water"] },
+  "pate":                 { calories:260, carbohydrates_g:44, protein_g:8,  fat_g:6,  fiber_g:6, gi_level:"low",    gi_score:48, health_note:"Acha (Fonio) porridge. Fonio is the best grain for diabetics — very low GI and high minerals.",   serving_size:"1 bowl (300g)",   common_ingredients:["acha (fonio)","vegetables","meat","groundnuts"] },
 };
 
 // ── Fuzzy matching ────────────────────────────────────────
@@ -122,23 +139,74 @@ function getNutrition(dishName: string): any | null {
   for (const [k, v] of Object.entries(NUTRITION_MAP)) {
     if (key.startsWith(k) || k.startsWith(key)) return { ...v, matched_name: k };
   }
-
   for (const [k, v] of Object.entries(NUTRITION_MAP)) {
     if (key.includes(k) || k.includes(key)) return { ...v, matched_name: k };
   }
-
   const keyWords = key.split(" ").filter((w: string) => w.length > 3);
   for (const [k, v] of Object.entries(NUTRITION_MAP)) {
     const dbWords = k.split(" ").filter((w: string) => w.length > 3);
-    const overlap = keyWords.some((w: string) => dbWords.includes(w));
-    if (overlap) return { ...v, matched_name: k };
+    if (keyWords.some((w: string) => dbWords.includes(w))) return { ...v, matched_name: k };
   }
-
   return null;
 }
 
+// ── Layer 2.5: API Ninjas ─────────────────────────────────
+async function lookupApiNinjas(dishName: string, apiKey: string): Promise<any | null> {
+  try {
+    console.log(`API Ninjas: looking up "${dishName}"...`);
+    const url = `https://api.api-ninjas.com/v1/nutrition?query=${encodeURIComponent(dishName)}`;
+    const res = await fetch(url, { headers: { "X-Api-Key": apiKey } });
+
+    if (!res.ok) { console.error(`API Ninjas error: ${res.status}`); return null; }
+
+    const data = await res.json();
+    if (!data || data.length === 0) { console.log("API Ninjas: no results"); return null; }
+
+    // Aggregate all items returned (handles combo dishes like "rice and chicken")
+    const totals = data.reduce((acc: any, item: any) => ({
+      calories:        acc.calories        + (item.calories              || 0),
+      carbohydrates_g: acc.carbohydrates_g + (item.carbohydrates_total_g || 0),
+      protein_g:       acc.protein_g       + (item.protein_g             || 0),
+      fat_g:           acc.fat_g           + (item.fat_total_g           || 0),
+      fiber_g:         acc.fiber_g         + (item.fiber_g               || 0),
+    }), { calories: 0, carbohydrates_g: 0, protein_g: 0, fat_g: 0, fiber_g: 0 });
+
+    const gi_level = totals.carbohydrates_g > 55 ? "high"
+      : totals.carbohydrates_g > 25 ? "medium" : "low";
+    const gi_score = gi_level === "high" ? 70 : gi_level === "medium" ? 52 : 28;
+    const health_note = gi_level === "high"
+      ? "High in carbohydrates — watch portion size if managing blood sugar."
+      : gi_level === "medium"
+        ? "Moderate carbohydrate content — balance with protein and vegetables."
+        : "Lower carb option — good for blood sugar management.";
+
+    console.log(`API Ninjas found: ${data[0].name} (${Math.round(totals.calories)} kcal)`);
+
+    return {
+      calories:           Math.round(totals.calories),
+      carbohydrates_g:    Math.round(totals.carbohydrates_g),
+      protein_g:          Math.round(totals.protein_g),
+      fat_g:              Math.round(totals.fat_g),
+      fiber_g:            Math.round(totals.fiber_g),
+      gi_level,
+      gi_score,
+      health_note,
+      serving_size:       "1 standard serving",
+      common_ingredients: [],
+      matched_name:       data[0].name,
+    };
+  } catch (e: any) {
+    console.error("API Ninjas exception:", e.message);
+    return null;
+  }
+}
+
 // ── Roboflow call (reusable) ──────────────────────────────
-async function callRoboflow(imageBase64: string, apiKey: string, modelEndpoint: string): Promise<{ dish: string; confidence: number; model: string } | null> {
+async function callRoboflow(
+  imageBase64: string,
+  apiKey: string,
+  modelEndpoint: string
+): Promise<{ dish: string; confidence: number; model: string } | null> {
   try {
     const response = await fetch(
       `https://detect.roboflow.com/${modelEndpoint}?api_key=${apiKey}&confidence=40&overlap=30`,
@@ -148,52 +216,50 @@ async function callRoboflow(imageBase64: string, apiKey: string, modelEndpoint: 
         body: imageBase64,
       }
     );
-
     if (!response.ok) {
-      const err = await response.text();
-      console.error(`Roboflow [${modelEndpoint}] error:`, response.status, err);
+      console.error(`Roboflow [${modelEndpoint}] error:`, response.status, await response.text());
       return null;
     }
-
     const data = await response.json();
     if (!data.predictions || data.predictions.length === 0) return null;
-
     const best = data.predictions.reduce((a: any, b: any) =>
       a.confidence > b.confidence ? a : b
     );
-
     if (best.confidence < 0.45) return null;
-
     return { dish: best.class, confidence: best.confidence, model: modelEndpoint };
-  } catch (e) {
+  } catch (e: any) {
     console.error(`Roboflow [${modelEndpoint}] exception:`, e.message);
     return null;
   }
 }
 
 // ── Layer 1: Both Roboflow models in parallel ─────────────
-async function detectWithRoboflow(imageBase64: string, apiKey: string): Promise<{ dish: string; confidence: number; model: string } | null> {
+async function detectWithRoboflow(
+  imageBase64: string,
+  apiKey: string
+): Promise<{ dish: string; confidence: number; model: string } | null> {
   console.log("Layer 1: Running both Roboflow models in parallel...");
-
   const [result1, result2] = await Promise.all([
     callRoboflow(imageBase64, apiKey, "nigeria-food-hsihw/1"),
     callRoboflow(imageBase64, apiKey, "west-africa-food-detection-0qe3m/1"),
   ]);
+  console.log("Model 1 (Nigerian):", result1
+    ? `${result1.dish} (${(result1.confidence * 100).toFixed(1)}%)` : "no result");
+  console.log("Model 2 (West African):", result2
+    ? `${result2.dish} (${(result2.confidence * 100).toFixed(1)}%)` : "no result");
 
-  console.log("Model 1 (Nigerian):", result1 ? `${result1.dish} (${(result1.confidence * 100).toFixed(1)}%)` : "no result");
-  console.log("Model 2 (West African):", result2 ? `${result2.dish} (${(result2.confidence * 100).toFixed(1)}%)` : "no result");
-
-  // Pick the result with highest confidence
-  if (result1 && result2) {
-    return result1.confidence >= result2.confidence ? result1 : result2;
-  }
+  if (result1 && result2) return result1.confidence >= result2.confidence ? result1 : result2;
   return result1 || result2 || null;
 }
 
-// ── Layer 2: Claude Vision fallback ──────────────────────
-async function detectWithClaude(imageBase64: string, mediaType: string, apiKey: string): Promise<any | null> {
+// ── Layer 3: Claude Vision fallback ──────────────────────
+async function detectWithClaude(
+  imageBase64: string,
+  mediaType: string,
+  apiKey: string
+): Promise<any | null> {
   try {
-    console.log("Layer 2: Falling back to Claude Vision...");
+    console.log("Layer 3: Falling back to Claude Vision...");
     const response = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: {
@@ -219,29 +285,19 @@ If identified:
 If not identified:
 {"identified":false,"message":"Could not identify a Nigerian or African dish."}
 
-gi_level: "low", "medium", or "high" only. All numeric fields must be numbers.`,
+gi_level must be "low", "medium", or "high". All numeric fields must be numbers.`,
             },
           ],
         }],
       }),
     });
-
-    if (!response.ok) {
-      console.error("Claude error:", response.status, await response.text());
-      return null;
-    }
-
+    if (!response.ok) { console.error("Claude error:", response.status, await response.text()); return null; }
     const data = await response.json();
     const raw = data.content?.[0]?.text?.trim();
     if (!raw) return null;
-
-    try {
-      return JSON.parse(raw);
-    } catch {
-      const cleaned = raw.replace(/```json/g, "").replace(/```/g, "").trim();
-      return JSON.parse(cleaned);
-    }
-  } catch (e) {
+    try { return JSON.parse(raw); }
+    catch { return JSON.parse(raw.replace(/```json/g, "").replace(/```/g, "").trim()); }
+  } catch (e: any) {
     console.error("Claude exception:", e.message);
     return null;
   }
@@ -249,65 +305,75 @@ gi_level: "low", "medium", or "high" only. All numeric fields must be numbers.`,
 
 // ── Main handler ──────────────────────────────────────────
 serve(async (req) => {
-  if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: corsHeaders });
-  }
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   try {
     const ROBOFLOW_API_KEY  = Deno.env.get("ROBOFLOW_API_KEY");
     const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY");
+    const NINJA_API_KEY     = Deno.env.get("NINJA_API_KEY");
 
-    const body = await req.json();
-    const { imageBase64, mediaType } = body;
-
-    if (!imageBase64) {
-      return new Response(
-        JSON.stringify({ error: "imageBase64 is required" }),
-        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
-    }
+    const { imageBase64, mediaType } = await req.json();
+    if (!imageBase64) return new Response(
+      JSON.stringify({ error: "imageBase64 is required" }),
+      { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+    );
 
     let result: any = null;
 
-    // ── Layer 1: Two Roboflow models in parallel ──
+    // ── LAYER 1: Roboflow identification ─────────────────
     if (ROBOFLOW_API_KEY) {
       const rf = await detectWithRoboflow(imageBase64, ROBOFLOW_API_KEY);
+
       if (rf) {
-        const nutrition = getNutrition(rf.dish);
-        if (nutrition) {
-          const { matched_name, ...nutritionData } = nutrition;
-          console.log(`Hit: ${rf.dish} → matched "${matched_name}" via ${rf.model}`);
-          result = {
-            identified: true,
-            dish_name: rf.dish.split(" ").map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(" "),
-            confidence: rf.confidence > 0.85 ? "high" : rf.confidence > 0.65 ? "medium" : "low",
-            source: rf.model.includes("west") ? "roboflow-west-africa" : "roboflow-nigeria",
-            ...nutritionData,
-          };
+        const dishLabel = rf.dish.split(" ")
+          .map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+        const confidenceLabel = rf.confidence > 0.85 ? "high"
+          : rf.confidence > 0.65 ? "medium" : "low";
+        const sourceLabel = rf.model.includes("west")
+          ? "roboflow-west-africa" : "roboflow-nigeria";
+
+        // ── LAYER 2: Local DB lookup ──────────────────────
+        const localData = getNutrition(rf.dish);
+        if (localData) {
+          const { matched_name, ...nutritionData } = localData;
+          console.log(`Local DB hit: "${rf.dish}" → matched "${matched_name}"`);
+          result = { identified: true, dish_name: dishLabel, confidence: confidenceLabel, source: sourceLabel, ...nutritionData };
+        }
+        // ── LAYER 2.5: API Ninjas ─────────────────────────
+        else if (NINJA_API_KEY) {
+          console.log(`Local DB miss for "${rf.dish}" — trying API Ninjas...`);
+          const ninjaData = await lookupApiNinjas(rf.dish, NINJA_API_KEY);
+          if (ninjaData) {
+            const { matched_name, ...nutritionData } = ninjaData;
+            console.log(`API Ninjas hit for "${rf.dish}"`);
+            result = { identified: true, dish_name: dishLabel, confidence: confidenceLabel, source: "api-ninjas", ...nutritionData };
+          } else {
+            console.log(`API Ninjas miss — falling back to Claude`);
+          }
         } else {
-          console.log(`Roboflow identified: ${rf.dish} — not in nutrition DB, falling back to Claude`);
+          console.log(`Local DB miss, no NINJA_API_KEY — falling back to Claude`);
         }
       }
     }
 
-    // ── Layer 2: Claude Vision ──
+    // ── LAYER 3: Claude Vision (final fallback) ───────────
     if (!result && ANTHROPIC_API_KEY) {
-      const claude: any = await detectWithClaude(imageBase64, mediaType || "image/jpeg", ANTHROPIC_API_KEY);
+      const claude: any = await detectWithClaude(
+        imageBase64, mediaType || "image/jpeg", ANTHROPIC_API_KEY
+      );
       if (claude) result = { ...claude, source: "claude" };
     }
 
-    if (!result) {
-      return new Response(
-        JSON.stringify({ identified: false, message: "Could not identify a Nigerian or African dish. Try a clearer photo." }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
-    }
+    if (!result) return new Response(
+      JSON.stringify({ identified: false, message: "Could not identify a Nigerian or African dish. Try a clearer photo." }),
+      { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+    );
 
     return new Response(JSON.stringify(result), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
 
-  } catch (error) {
+  } catch (error: any) {
     console.error("Unhandled error:", error.message);
     return new Response(
       JSON.stringify({ error: error.message }),

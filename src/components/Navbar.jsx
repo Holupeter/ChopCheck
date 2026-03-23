@@ -1,7 +1,7 @@
 import { useDiabetes } from '../context/DiabetesContext'
 import styles from './Navbar.module.css'
 
-export default function Navbar({ activePage, onNavigate }) {
+export default function Navbar({ activePage, onNavigate, userName }) {
   const { diabeticMode, toggle } = useDiabetes()
 
   return (
@@ -33,6 +33,19 @@ export default function Navbar({ activePage, onNavigate }) {
       </div>
 
       <div className={styles.right}>
+        {/* User greeting */}
+        {userName && (
+          <div className={styles.userGreeting}>
+            <div className={styles.userAvatar}>
+              {userName.charAt(0).toUpperCase()}
+            </div>
+            <span className={styles.userName}>
+              Hey, {userName.split(' ')[0]} 👋
+            </span>
+          </div>
+        )}
+
+        {/* Diabetic Mode Toggle */}
         <button
           className={`${styles.diabeticToggle} ${diabeticMode ? styles.diabeticOn : ''}`}
           onClick={toggle}

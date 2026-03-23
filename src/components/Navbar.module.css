@@ -46,6 +46,26 @@
   display: flex; align-items: center; gap: 14px; flex-shrink: 0;
 }
 
+/* ── User greeting ── */
+.userGreeting {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--black-raised);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 5px 12px 5px 5px;
+}
+.userAvatar {
+  width: 26px; height: 26px;
+  background: var(--green); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-ui); font-size: 12px; font-weight: 800;
+  color: var(--black); flex-shrink: 0;
+}
+.userName {
+  font-family: var(--font-ui); font-size: 12px; font-weight: 600;
+  color: var(--parchment-dim); white-space: nowrap;
+}
+
 /* ── Diabetic Mode Toggle ── */
 .diabeticToggle {
   display: flex; align-items: center; gap: 8px;
@@ -68,32 +88,24 @@
 }
 
 .toggleIcon { font-size: 14px; }
-
 .toggleLabel {
   font-size: 12px; font-weight: 700;
-  color: var(--parchment-faint);
-  letter-spacing: 0.3px;
+  color: var(--parchment-faint); letter-spacing: 0.3px;
   transition: color 0.2s;
 }
 .diabeticOn .toggleLabel { color: #ff8080; }
 
-/* Toggle switch */
 .toggleTrack {
   width: 28px; height: 16px;
   background: var(--border-mid);
-  border-radius: 100px;
-  position: relative;
-  transition: background 0.25s;
-  flex-shrink: 0;
+  border-radius: 100px; position: relative;
+  transition: background 0.25s; flex-shrink: 0;
 }
 .trackOn { background: #ff4f4f; }
-
 .toggleThumb {
-  position: absolute;
-  top: 2px; left: 2px;
+  position: absolute; top: 2px; left: 2px;
   width: 12px; height: 12px;
-  background: var(--white);
-  border-radius: 50%;
+  background: var(--white); border-radius: 50%;
   transition: transform 0.25s var(--ease-spring);
 }
 .trackOn .toggleThumb { transform: translateX(12px); }
@@ -107,13 +119,13 @@
   animation: pulseGreen 2.5s ease-in-out infinite;
 }
 
-/* Mobile */
+/* ── Mobile ── */
+@media (max-width: 900px) {
+  .userGreeting { display: none; }
+}
+
 @media (max-width: 768px) {
-  .nav {
-    padding: 14px 20px;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
+  .nav { padding: 14px 20px; flex-wrap: wrap; gap: 8px; }
   .center {
     order: 3; width: 100%;
     justify-content: center;

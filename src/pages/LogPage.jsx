@@ -2,6 +2,13 @@ import styles from './LogPage.module.css'
 
 const DAILY_TARGETS = { calories: 2000, carbs: 250, protein: 50, fat: 65 }
 
+function getGreeting() {
+  const hour = new Date().getHours()
+  if (hour < 12) return 'Good morning'
+  if (hour < 17) return 'Good afternoon'
+  return 'Good evening'
+}
+
 function MacroBar({ label, value, target, color }) {
   const pct = Math.min((value / target) * 100, 100)
   return (
@@ -11,18 +18,16 @@ function MacroBar({ label, value, target, color }) {
         <span className={styles.macroBarVal}>{Math.round(value)}<span className={styles.macroBarUnit}>g</span></span>
       </div>
       <div className={styles.barTrack}>
-        <div
-          className={styles.barFill}
-          style={{ width: `${pct}%`, background: color }}
-        />
+        <div className={styles.barFill} style={{ width: `${pct}%`, background: color }} />
       </div>
-      <div className={styles.macroBarSub}>{Math.round(target - value > 0 ? target - value : 0)}g remaining</div>
+      <div className={styles.macroBarSub}>{Math.round(Math.max(target - value, 0))}g remaining</div>
     </div>
   )
 }
 
-export default function LogPage({ todayLog, totals, onRemove }) {
+export default function LogPage({ todayLog, totals, onRemove, userName }) {
   const calPct = Math.min((totals.calories / DAILY_TARGETS.calories) * 100, 100)
+  const firstName = userName?.split(' ')[0] || 'there'
 
   return (
     <div className={styles.page}>
@@ -31,11 +36,18 @@ export default function LogPage({ todayLog, totals, onRemove }) {
         <div className={styles.header}>
           <div className={styles.headerLabel}>Today's Log</div>
           <h1 className={styles.headerTitle}>
-            What you've<br /><em>eaten today.</em>
+            {getGreeting()},<br />
+            <em>{firstName}.</em>
           </h1>
+          <p className={styles.headerSub}>
+            {todayLog.length === 0
+              ? "You haven't logged any meals today. Start by searching or scanning a dish."
+              : `You've logged ${todayLog.length} meal${todayLog.length > 1 ? 's' : ''} today.`
+            }
+          </p>
         </div>
 
-        {/* Calories ring summary */}
+        {/* Calories summary */}
         <div className={styles.calSummary}>
           <div className={styles.calLeft}>
             <div className={styles.calBig}>{Math.round(totals.calories)}</div>
