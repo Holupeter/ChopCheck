@@ -1,6 +1,9 @@
+import { useDiabetes } from '../context/DiabetesContext'
 import styles from './Navbar.module.css'
 
 export default function Navbar({ activePage, onNavigate }) {
+  const { diabeticMode, toggle } = useDiabetes()
+
   return (
     <nav className={styles.nav}>
       <button className={styles.logo} onClick={() => onNavigate('home')}>
@@ -29,9 +32,23 @@ export default function Navbar({ activePage, onNavigate }) {
         </button>
       </div>
 
-      <div className={styles.status}>
-        <div className={styles.dot} />
-        <span>AI Online</span>
+      <div className={styles.right}>
+        <button
+          className={`${styles.diabeticToggle} ${diabeticMode ? styles.diabeticOn : ''}`}
+          onClick={toggle}
+          title={diabeticMode ? 'Diabetic Mode ON — click to disable' : 'Enable Diabetic Mode'}
+        >
+          <span className={styles.toggleIcon}>🩺</span>
+          <span className={styles.toggleLabel}>Diabetic Mode</span>
+          <div className={`${styles.toggleTrack} ${diabeticMode ? styles.trackOn : ''}`}>
+            <div className={styles.toggleThumb} />
+          </div>
+        </button>
+
+        <div className={styles.status}>
+          <div className={styles.dot} />
+          <span>AI Online</span>
+        </div>
       </div>
     </nav>
   )

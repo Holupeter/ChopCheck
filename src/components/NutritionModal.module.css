@@ -3,12 +3,9 @@
   background: rgba(0,0,0,0.88);
   backdrop-filter: blur(14px);
   z-index: 300;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: flex; align-items: center; justify-content: center;
   padding: 24px;
-  opacity: 0;
-  pointer-events: none;
+  opacity: 0; pointer-events: none;
   transition: opacity 0.3s;
 }
 .overlay.open { opacity: 1; pointer-events: all; }
@@ -18,101 +15,119 @@
   border: 1px solid var(--border-mid);
   border-radius: 24px;
   width: 100%; max-width: 520px;
-  max-height: 90vh;
-  overflow-y: auto;
+  max-height: 90vh; overflow-y: auto;
   position: relative;
+  transition: border-color 0.3s, box-shadow 0.3s;
 }
 .overlay.open .card { animation: modalIn 0.4s var(--ease-spring) both; }
+
+/* Diabetic mode card states */
+.dangerCard {
+  border-color: rgba(255,79,79,0.5) !important;
+  box-shadow: 0 0 40px rgba(255,79,79,0.12);
+}
+.safeCard {
+  border-color: rgba(0,230,101,0.4) !important;
+  box-shadow: 0 0 40px rgba(0,230,101,0.08);
+}
+
+/* Diabetic banner */
+.diabeticBanner {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 20px;
+  font-family: var(--font-ui); font-size: 12px; font-weight: 700;
+  letter-spacing: 0.3px; border-radius: 24px 24px 0 0;
+}
+.banner_high   { background: rgba(255,79,79,0.15);  color: #ff8080; border-bottom: 1px solid rgba(255,79,79,0.2); }
+.banner_medium { background: rgba(255,184,48,0.1);  color: #ffd680; border-bottom: 1px solid rgba(255,184,48,0.2); }
+.banner_low    { background: rgba(0,230,101,0.08);  color: #7fffc4; border-bottom: 1px solid rgba(0,230,101,0.15); }
 
 .closeBtn {
   position: absolute; top: 18px; right: 18px;
   width: 34px; height: 34px;
-  background: var(--black-raised);
-  border: 1px solid var(--border);
+  background: var(--black-raised); border: 1px solid var(--border);
   border-radius: 50%; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   font-size: 15px; color: var(--parchment-dim);
-  transition: all 0.2s;
+  transition: all 0.2s; z-index: 1;
 }
 .closeBtn:hover { background: var(--border-mid); color: var(--white); }
 
-.top {
-  padding: 32px 32px 24px;
-  border-bottom: 1px solid var(--border);
-}
-
-.dishRow {
-  display: flex; align-items: flex-start; gap: 16px;
-}
+.top { padding: 24px 32px 0; border-bottom: 1px solid var(--border); padding-bottom: 20px; }
+.dishRow { display: flex; align-items: flex-start; gap: 16px; }
 .emoji { font-size: 52px; line-height: 1; flex-shrink: 0; }
-.name {
-  font-family: var(--font-display);
-  font-size: 36px; font-weight: 700;
-  color: var(--white); line-height: 1.05;
-}
-.sub {
-  font-size: 13px; color: var(--parchment-faint);
-  margin-top: 5px; font-family: var(--font-body);
-}
+.name { font-family: var(--font-display); font-size: 36px; font-weight: 700; color: var(--white); line-height: 1.05; }
+.sub { font-size: 13px; color: var(--parchment-faint); margin-top: 5px; font-family: var(--font-body); }
 
-.body { padding: 24px 32px 32px; }
+/* GI badge in diabetic mode */
+.giModeBadge {
+  display: inline-block; margin-top: 8px;
+  font-family: var(--font-ui); font-size: 11px; font-weight: 700;
+  padding: 4px 12px; border-radius: 100px; letter-spacing: 0.3px;
+}
+.giBadge_high   { background: rgba(255,79,79,0.15);  color: #ff8080;  border: 1px solid rgba(255,79,79,0.3); }
+.giBadge_medium { background: rgba(255,184,48,0.12); color: #ffd680;  border: 1px solid rgba(255,184,48,0.3); }
+.giBadge_low    { background: rgba(0,230,101,0.1);   color: #7fffc4;  border: 1px solid rgba(0,230,101,0.25); }
+
+.body { padding: 20px 32px 32px; }
 
 .calBlock {
-  background: var(--black-raised);
-  border: 1px solid var(--border);
+  background: var(--black-raised); border: 1px solid var(--border);
   border-radius: 16px; padding: 20px 24px;
   display: flex; align-items: center; justify-content: space-between;
-  margin-bottom: 14px;
+  margin-bottom: 14px; transition: border-color 0.3s;
 }
-.calLabel {
-  font-family: var(--font-ui); font-size: 10px; font-weight: 700;
-  letter-spacing: 2px; text-transform: uppercase; color: var(--parchment-faint);
-}
-.calNumber {
-  font-family: var(--font-display);
-  font-size: 52px; font-weight: 700;
-  color: var(--green); line-height: 1; letter-spacing: -2px;
-}
+.calBlockDanger { border-color: rgba(255,79,79,0.3) !important; }
+
+.calLabel { font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--parchment-faint); margin-bottom: 3px; }
+.calNumber { font-family: var(--font-display); font-size: 52px; font-weight: 700; color: var(--green); line-height: 1; letter-spacing: -2px; transition: color 0.3s; }
+.calDanger { color: #ff6b6b !important; }
 .calUnit { font-size: 18px; color: var(--parchment-faint); }
 
-.macros {
-  display: grid; grid-template-columns: repeat(3,1fr);
-  gap: 10px; margin-bottom: 14px;
-}
-.macro {
-  background: var(--black-raised);
-  border: 1px solid var(--border);
-  border-radius: 12px; padding: 14px; text-align: center;
-}
-.macroVal {
-  font-family: var(--font-ui); font-size: 22px;
-  font-weight: 700; color: var(--white);
-}
+.macros { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 14px; }
+.macro { background: var(--black-raised); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; transition: border-color 0.3s; }
+.macroDanger { border-color: rgba(255,79,79,0.3) !important; }
+.macroVal { font-family: var(--font-ui); font-size: 22px; font-weight: 700; color: var(--white); }
 .macroUnit { font-size: 12px; color: var(--parchment-faint); }
 .macroName { font-size: 11px; color: var(--parchment-faint); margin-top: 3px; font-family: var(--font-body); }
 
 .flag {
   border-radius: 12px; padding: 12px 16px;
   font-size: 13px; font-family: var(--font-body);
-  line-height: 1.6; margin-bottom: 16px;
+  line-height: 1.6; margin-bottom: 14px;
   display: flex; gap: 10px; align-items: flex-start;
 }
 .good    { background: rgba(0,230,101,0.08);  border: 1px solid rgba(0,230,101,0.2);  color: #7fffc4; }
 .warning { background: rgba(255,184,48,0.08); border: 1px solid rgba(255,184,48,0.2); color: #ffd680; }
 .danger  { background: rgba(255,79,79,0.08);  border: 1px solid rgba(255,79,79,0.2);  color: #ffaaaa; }
 
+/* Diabetic advice block */
+.diabeticBlock {
+  border-radius: 12px; padding: 16px;
+  margin-bottom: 16px; font-family: var(--font-body);
+}
+.diabeticBlock_high   { background: rgba(255,79,79,0.08);  border: 1px solid rgba(255,79,79,0.25); }
+.diabeticBlock_medium { background: rgba(255,184,48,0.06); border: 1px solid rgba(255,184,48,0.2); }
+.diabeticBlock_low    { background: rgba(0,230,101,0.06);  border: 1px solid rgba(0,230,101,0.2); }
+
+.diabeticBlockTitle {
+  font-family: var(--font-ui); font-size: 13px; font-weight: 700;
+  color: var(--white); margin-bottom: 8px;
+}
+.diabeticBlockText {
+  font-size: 13px; line-height: 1.7; color: var(--parchment-dim);
+}
+.diabeticSwap {
+  margin-top: 10px; padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  font-size: 13px; color: var(--green);
+  font-family: var(--font-body); line-height: 1.6;
+}
+
 .ingBlock { margin-bottom: 20px; }
-.ingLabel {
-  font-family: var(--font-ui); font-size: 10px; font-weight: 700;
-  letter-spacing: 2px; text-transform: uppercase;
-  color: var(--parchment-faint); margin-bottom: 10px;
-}
+.ingLabel { font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--parchment-faint); margin-bottom: 10px; }
 .ingChips { display: flex; flex-wrap: wrap; gap: 6px; }
-.ingChip {
-  background: var(--black-raised); border: 1px solid var(--border);
-  color: var(--parchment-dim); font-size: 12px;
-  padding: 4px 12px; border-radius: 100px; font-family: var(--font-body);
-}
+.ingChip { background: var(--black-raised); border: 1px solid var(--border); color: var(--parchment-dim); font-size: 12px; padding: 4px 12px; border-radius: 100px; font-family: var(--font-body); }
 
 .logBtn {
   width: 100%; background: var(--green); color: var(--black);
@@ -123,13 +138,23 @@
 }
 .logBtn:hover { background: #1affaa; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(0,230,101,0.28); }
 .logBtn:active { transform: scale(0.98); }
+.logBtnDanger {
+  background: transparent !important;
+  border: 1px solid rgba(255,79,79,0.4) !important;
+  color: #ff8080 !important;
+}
+.logBtnDanger:hover {
+  background: rgba(255,79,79,0.1) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
 
 /* Mobile */
 @media (max-width: 640px) {
   .overlay { align-items: flex-end; padding: 0; }
   .card { border-radius: 20px 20px 0 0; max-height: 92vh; max-width: 100%; }
-  .top { padding: 24px 20px 20px; }
-  .body { padding: 20px 20px 32px; }
+  .top { padding: 20px 20px 16px; }
+  .body { padding: 16px 20px 32px; }
   .name { font-size: 28px; }
   .calNumber { font-size: 42px; }
 }

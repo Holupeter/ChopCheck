@@ -10,27 +10,22 @@
   backdrop-filter: blur(24px);
   border-bottom: 1px solid var(--border);
   animation: fadeIn 0.5s ease both;
+  gap: 12px;
 }
 
 .logo {
   display: flex; align-items: center; gap: 11px;
-  background: none; border: none; cursor: pointer;
-  padding: 0;
+  background: none; border: none; cursor: pointer; padding: 0;
+  flex-shrink: 0;
 }
-
 .mark {
-  width: 33px; height: 33px;
-  background: var(--green);
-  border-radius: 7px;
+  width: 33px; height: 33px; background: var(--green); border-radius: 7px;
   display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-ui);
-  font-size: 13px; font-weight: 800;
+  font-family: var(--font-ui); font-size: 13px; font-weight: 800;
   color: var(--black); letter-spacing: -0.5px;
 }
-
 .name {
-  font-family: var(--font-ui);
-  font-size: 17px; font-weight: 700;
+  font-family: var(--font-ui); font-size: 17px; font-weight: 700;
   color: var(--white); letter-spacing: -0.3px;
 }
 .name span { color: var(--green); }
@@ -38,51 +33,96 @@
 .center {
   display: flex; align-items: center; gap: 4px;
 }
-
 .navLink {
   background: none; border: none; cursor: pointer;
-  font-family: var(--font-ui);
-  font-size: 13px; font-weight: 600;
-  color: var(--parchment-faint);
-  padding: 7px 14px;
-  border-radius: 100px;
-  transition: all 0.2s;
-  letter-spacing: 0.2px;
+  font-family: var(--font-ui); font-size: 13px; font-weight: 600;
+  color: var(--parchment-faint); padding: 7px 14px;
+  border-radius: 100px; transition: all 0.2s; letter-spacing: 0.2px;
 }
 .navLink:hover { color: var(--white); background: var(--black-raised); }
 .navLink.active { color: var(--green); background: var(--green-glow2); }
 
-.status {
-  display: flex; align-items: center; gap: 7px;
-  font-family: var(--font-body);
-  font-size: 12px; color: var(--parchment-faint);
+.right {
+  display: flex; align-items: center; gap: 14px; flex-shrink: 0;
 }
 
+/* ── Diabetic Mode Toggle ── */
+.diabeticToggle {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--black-raised);
+  border: 1px solid var(--border-mid);
+  border-radius: 100px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-spring);
+  font-family: var(--font-ui);
+}
+.diabeticToggle:hover {
+  border-color: rgba(255,79,79,0.4);
+  background: rgba(255,79,79,0.05);
+}
+.diabeticOn {
+  border-color: rgba(255,79,79,0.6) !important;
+  background: rgba(255,79,79,0.1) !important;
+  box-shadow: 0 0 20px rgba(255,79,79,0.15);
+}
+
+.toggleIcon { font-size: 14px; }
+
+.toggleLabel {
+  font-size: 12px; font-weight: 700;
+  color: var(--parchment-faint);
+  letter-spacing: 0.3px;
+  transition: color 0.2s;
+}
+.diabeticOn .toggleLabel { color: #ff8080; }
+
+/* Toggle switch */
+.toggleTrack {
+  width: 28px; height: 16px;
+  background: var(--border-mid);
+  border-radius: 100px;
+  position: relative;
+  transition: background 0.25s;
+  flex-shrink: 0;
+}
+.trackOn { background: #ff4f4f; }
+
+.toggleThumb {
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 12px; height: 12px;
+  background: var(--white);
+  border-radius: 50%;
+  transition: transform 0.25s var(--ease-spring);
+}
+.trackOn .toggleThumb { transform: translateX(12px); }
+
+.status {
+  display: flex; align-items: center; gap: 7px;
+  font-family: var(--font-body); font-size: 12px; color: var(--parchment-faint);
+}
 .dot {
-  width: 7px; height: 7px;
-  background: var(--green); border-radius: 50%;
+  width: 7px; height: 7px; background: var(--green); border-radius: 50%;
   animation: pulseGreen 2.5s ease-in-out infinite;
 }
 
 /* Mobile */
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .nav {
     padding: 14px 20px;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
   }
   .center {
-    order: 3;
-    width: 100%;
+    order: 3; width: 100%;
     justify-content: center;
     border-top: 1px solid var(--border);
     padding-top: 10px;
   }
-  .navLink {
-    flex: 1;
-    text-align: center;
-    font-size: 12px;
-    padding: 6px 10px;
-  }
+  .navLink { flex: 1; text-align: center; font-size: 12px; padding: 6px 10px; }
+  .right { gap: 10px; }
+  .toggleLabel { display: none; }
   .status span { display: none; }
+  .diabeticToggle { padding: 7px 10px; }
 }
