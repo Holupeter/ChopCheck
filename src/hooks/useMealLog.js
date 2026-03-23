@@ -40,9 +40,9 @@ export function useMealLog() {
   const totals = todayLog.reduce(
     (acc, d) => ({
       calories: acc.calories + (d.calories || 0),
-      carbs:    acc.carbs    + (d.carbs    || 0),
-      protein:  acc.protein  + (d.protein  || 0),
-      fat:      acc.fat      + (d.fat      || 0),
+      carbs:    acc.carbs    + (d.carbs    ?? d.carbohydrates_g ?? 0),
+      protein:  acc.protein  + (d.protein  ?? d.protein_g       ?? 0),
+      fat:      acc.fat      + (d.fat      ?? d.fat_g           ?? 0),
     }),
     { calories: 0, carbs: 0, protein: 0, fat: 0 }
   )

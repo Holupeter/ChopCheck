@@ -22,9 +22,21 @@ export function useSearch() {
         .limit(7)
 
       if (error) throw error
-      setResults(data || [])
+
+      // ── Senior Normalization Layer ────────────────────────
+      // Ensures the frontend consistently sees 'carbs', 'protein' etc.
+      // regardless of the Supabase column naming convention.
+      const normalized = (data || []).map(dish => ({
+        ...dish,
+        carbs:   dish.carbs   ?? dish.carbohydrates_g ?? 0,
+        protein: dish.protein ?? dish.protein_g       ?? 0,
+        fat:     dish.fat     ?? dish.fat_g           ?? 0,
+        fiber:   dish.fiber   ?? dish.fiber_g         ?? 0,
+      }))
+
+      setResults(normalized)
     } catch {
-      // Fallback to local data
+      // Fallback to local data (which already uses short names)
       const lower = q.toLowerCase()
       const filtered = localDishes
         .filter(d =>
