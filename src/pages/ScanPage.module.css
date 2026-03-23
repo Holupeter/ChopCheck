@@ -124,9 +124,15 @@
   border-radius: 16px; overflow: hidden;
   border: 1px solid rgba(0,230,101,0.3);
 }
-.scanImage {
+/* .scanImage {
   width: 100%; display: block;
   max-height: 360px; object-fit: cover;
+} */
+
+.scanImage {
+  width: 100%; display: block;
+  max-height: 520px; object-fit: contain;
+  background: var(--black);
 }
 
 /* Animated corner brackets on scan frame */
