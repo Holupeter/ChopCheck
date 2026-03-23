@@ -1,13 +1,51 @@
 import { useState, useCallback } from 'react'
 import { supabase } from '../lib/supabase'
 
-function fileToBase64(file) {
+/**
+ * Senior Optimization: Prevents mobile memory crashes by resizing the image 
+ * on the client-side before sending to the cloud.
+ */
+async function compressImage(file, maxDimension = 1000, quality = 0.7) {
   return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onload = () => resolve(reader.result.split(',')[1])
-    reader.onerror = reject
-    reader.readAsDataURL(file)
-  })
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onerror = reject;
+    reader.onload = (event) => {
+      const img = new Image();
+      img.src = event.target.result;
+      img.onerror = reject;
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let width = img.width;
+        let height = img.height;
+
+        // Calculate aspect ratio and constrain to maxDimension
+        if (width > height) {
+          if (width > maxDimension) {
+            height *= maxDimension / width;
+            width = maxDimension;
+          }
+        } else {
+          if (height > maxDimension) {
+            width *= maxDimension / height;
+            height = maxDimension;
+          }
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        // Smooth scaling
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, width, height);
+
+        // Export as compressed JPEG base64
+        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+        resolve(dataUrl.split(',')[1]); 
+      };
+    };
+  });
 }
 
 export function useFoodScan() {
@@ -23,8 +61,9 @@ export function useFoodScan() {
     setStage('uploading')
 
     try {
-      const base64    = await fileToBase64(imageFile)
-      const mediaType = imageFile.type || 'image/jpeg'
+      // 🚀 Performance Layer: Resize and compress image below 1MB base64
+      const base64    = await compressImage(imageFile, 1000, 0.75)
+      const mediaType = 'image/jpeg' // Output is always JPEG now
 
       setStage('scanning')
 
